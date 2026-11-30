@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width,initial-scale=1">
+
+<title>Album Player Lite</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#000;
+    color:#00ff66;
+    font-family:Arial,Helvetica,sans-serif;
+    padding:40px 20px;
+}
+
+.player{
+    max-width:1200px;
+    margin:auto;
+    background:#050505;
+    border:2px solid #222;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:
+        0 0 25px rgba(0,255,100,.15);
+}
+
+.header{
+
+    text-align:center;
+
+    padding:25px;
+
+    border-bottom:1px solid #222;
+
+}
+
+.title{
+
+    font-size:38px;
+
+    letter-spacing:8px;
+
+    font-weight:bold;
+
+    color:#00ff66;
+
+    text-shadow:
+        0 0 8px #00ff66,
+        0 0 20px #00ff66;
+
+}
+
+.topSection{
+
+    display:grid;
+
+    grid-template-columns:
+        280px 1fr;
+
+    gap:25px;
+
+    padding:25px;
+
+}
+
+.artPanel{
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+#albumArt{
+
+    width:260px;
+
+    height:260px;
+
+    object-fit:cover;
+
+    border:2px solid #00aa44;
+
+    border-radius:10px;
+
+    background:#111;
+
+}
+
+.infoPanel{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:12px;
+
+}
+
+#trackTitle{
+
+    font-size:32px;
+
+    font-weight:bold;
+
+}
+
+#trackArtist{
+
+    color:#99ffbb;
+
+    font-size:22px;
+
+}
+
+#trackAlbum{
+
+    color:#66cc88;
+
+    font-size:18px;
+
+}
+
+.timeRow{
+    display:flex;
+    justify-content:space-between;
+    margin-top:10px;
+}
+
+#totalTime{
+
+    position:relative;
+
+    right:90px;
+
+}
+
+#seekBar{
+
+    width:90%;
+
+}
+
+.controls{
+
+    display:flex;
+
+    gap:12px;
+
+    align-items:center;
+
+    margin-top:10px;
+
+}
+
+
+.controlBtn{
+
+    width:60px;
+
+    height:60px;
+
+    border-radius:10px;
+
+    border:2px solid #00aa44;
+
+    background:#111;
+
+    color:#00ff66;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+}
+
+.controlBtn:hover{
+
+    background:#00ff66;
+
+    color:#000;
+
+}
+
+.toggleActive{
+
+    background:#00ff66;
+
+    color:#000;
+
+}
+
+.volumeSection{
+
+    margin-top:10px;
+
+}
+
+.volumeLabel{
+
+    margin-bottom:8px;
+
+    color:#99ffbb;
+
+}
+
+#volumeBar{
+
+    width:760px;
+
+}
+
+.librarySection{
+
+    width:95%;
+
+    margin:0 auto 25px auto;
+
+    padding-top:20px;
+
+    border-top:1px solid #222;
+
+}
+
+#folderInput{
+
+    width:100%;
+
+    padding:10px;
+
+    background:#111;
+
+    color:#00ff66;
+
+    border:1px solid #00aa44;
+
+    border-radius:6px;
+
+    margin-bottom:10px;
+
+}
+
+#searchBox{
+
+    width:100%;
+
+    padding:10px;
+
+    background:#111;
+
+    color:#00ff66;
+
+    border:1px solid #00aa44;
+
+    border-radius:6px;
+
+    margin-bottom:10px;
+
+}
+
+.playlist{
+
+    height:330px;
+
+    overflow-y:auto;
+
+    border:1px solid #222;
+
+    border-radius:6px;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:6px;
+
+    padding:6px;
+
+}
+
+.song{
+
+    padding:8px 12px;
+
+    border:1px solid #111;
+
+    cursor:pointer;
+
+    line-height:1.4;
+
+    word-break:break-word;
+
+}
+
+.song:hover{
+
+    background:#163622;
+
+}
+
+.song.current{
+
+    background:#00ff66;
+
+    color:#000;
+
+    font-weight:bold;
+
+}
+
+@media(max-width:900px){
+
+    .topSection{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .artPanel{
+
+        justify-content:center;
+
+    }
+
+    .infoPanel{
+
+        width:100%;
+
+    }
+
+}
+
+@media(max-width:700px){
+
+    .playlist{
+
+        grid-template-columns:1fr;
+
+    }
+
+    #albumArt{
+
+        width:220px;
+
+        height:220px;
+
+    }
+
+    #volumeBar{
+
+        width:100%;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="player">
+
+    <div class="header">
+
+        <div class="title">
+            Album Player Lite
+        </div>
+
+    </div>
+
+    <div class="topSection">
+
+        <div class="artPanel">
+
+            <img
+                id="albumArt"
+                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Crect width='100%25' height='100%25' fill='%23111111'/%3E%3Ctext x='50%25' y='50%25' fill='%2300ff66' text-anchor='middle' dominant-baseline='middle'%3EALBUM%3C/text%3E%3C/svg%3E"
+                alt="Album Artwork">
+
+        </div>
+
+        <div class="infoPanel">
+
+            <div id="trackTitle">
+                No Track Loaded
+            </div>
+
+            <div id="trackArtist">
+                Local Music Library
+            </div>
+
+            <div id="trackAlbum">
+                Ready
+            </div>
+
+            <div class="timeRow">
+
+                <span id="currentTime">
+                    0:00
+                </span>
+
+                <span id="totalTime">
+                    0:00
+                </span>
+
+            </div>
+
+            <input
+                type="range"
+                id="seekBar"
+                min="0"
+                max="100"
+                value="0">
+
+            <div class="controls">
+
+                <button id="prevBtn"
+                        class="controlBtn">⏮</button>
+
+                <button id="playBtn"
+                        class="controlBtn">▶</button>
+
+                <button id="nextBtn"
+                        class="controlBtn">⏭</button>
+
+                <button id="shuffleBtn"
+                        class="controlBtn">🔀</button>
+
+                <button id="repeatBtn"
+                        class="controlBtn">🔁</button>
+
+            </div>
+
+            <div class="volumeSection">
+
+                <div class="volumeLabel">
+                    Volume
+                </div>
+
+                <input
+                    type="range"
+                    id="volumeBar"
+                    min="0"
+                    max="1"
+                    step="0.1"
+                    value="1">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="librarySection">
+
+        <input
+            type="file"
+            id="folderInput"
+            webkitdirectory
+            multiple>
+
+        <input
+            type="text"
+            id="searchBox"
+            placeholder="Search tracks...">
+
+        <div
+            id="playlist"
+            class="playlist">
+        </div>
+
+    </div>
+
+</div>
+
+<audio id="audio"></audio>
+
+<script>
+
+const audio =
+    document.getElementById("audio");
+
+const folderInput =
+    document.getElementById("folderInput");
+
+const searchBox =
+    document.getElementById("searchBox");
+
+const playlist =
+    document.getElementById("playlist");
+
+const playBtn =
+    document.getElementById("playBtn");
+
+const nextBtn =
+    document.getElementById("nextBtn");
+
+const prevBtn =
+    document.getElementById("prevBtn");
+
+const shuffleBtn =
+    document.getElementById("shuffleBtn");
+
+const repeatBtn =
+    document.getElementById("repeatBtn");
+
+const seekBar =
+    document.getElementById("seekBar");
+
+const volumeBar =
+    document.getElementById("volumeBar");
+
+const currentTimeDisplay =
+    document.getElementById("currentTime");
+
+const totalTimeDisplay =
+    document.getElementById("totalTime");
+
+const trackTitle =
+    document.getElementById("trackTitle");
+
+const trackArtist =
+    document.getElementById("trackArtist");
+
+const trackAlbum =
+    document.getElementById("trackAlbum");
+
+const albumArt =
+    document.getElementById("albumArt");
+
+let tracks = [];
+
+let artworkFiles = [];
+
+let currentTrack = 0;
+
+let shuffleMode = false;
+
+let repeatMode = false;
+
+folderInput.addEventListener(
+    "change",
+    (e)=>{
+
+        const files =
+            Array.from(e.target.files);
+
+        tracks =
+            files.filter(file =>
+                file.name
+                .toLowerCase()
+                .endsWith(".mp3")
+            );
+
+        artworkFiles =
+            files.filter(file=>{
+
+                const name =
+                    file.name.toLowerCase();
+
+                return (
+                    name==="cover.jpg" ||
+                    name==="folder.jpg" ||
+                    name==="front.jpg" ||
+                    name==="cover.png" ||
+                    name==="folder.png"
+                );
+
+            });
+
+        if(artworkFiles.length > 0){
+
+            albumArt.src =
+                URL.createObjectURL(
+                    artworkFiles[0]
+                );
+
+        }
+
+        tracks.sort((a,b)=>
+            a.name.localeCompare(
+                b.name
+            )
+        );
+
+        buildPlaylist();
+
+        if(tracks.length > 0){
+
+            loadTrack(0);
+
+        }
+
+    }
+);
+
+function buildPlaylist(){
+
+    playlist.innerHTML = "";
+
+    tracks.forEach(
+        (track,index)=>{
+
+        const div =
+            document.createElement(
+                "div"
+            );
+
+        div.className = "song";
+
+        div.textContent =
+            track.name.replace(
+                ".mp3",""
+            );
+
+        div.onclick = ()=>{
+
+            loadTrack(index);
+
+            audio.play();
+
+        };
+
+        playlist.appendChild(div);
+
+    });
+
+}
+
+searchBox.addEventListener(
+    "input",
+    ()=>{
+
+        const filter =
+            searchBox.value
+            .toLowerCase();
+
+        document
+        .querySelectorAll(".song")
+        .forEach(song=>{
+
+            if(
+                song.textContent
+                .toLowerCase()
+                .includes(filter)
+            ){
+
+                song.style.display =
+                    "block";
+
+            }
+            else{
+
+                song.style.display =
+                    "none";
+
+            }
+
+        });
+
+    }
+);
+
+function loadTrack(index){
+
+    currentTrack = index;
+
+    audio.src =
+        URL.createObjectURL(
+            tracks[index]
+        );
+
+    trackTitle.textContent =
+        tracks[index].name
+        .replace(".mp3","");
+
+    trackArtist.textContent =
+        "Local Music Library";
+
+    trackAlbum.textContent =
+        "Album Collection";
+
+    highlightCurrentTrack();
+
+}
+
+function highlightCurrentTrack(){
+
+    document
+    .querySelectorAll(".song")
+    .forEach(song=>
+        song.classList.remove(
+            "current"
+        )
+    );
+
+    const songs =
+        document.querySelectorAll(
+            ".song"
+        );
+
+    if(songs[currentTrack]){
+
+        songs[currentTrack]
+        .classList.add(
+            "current"
+        );
+
+    }
+
+}
+
+
+playBtn.addEventListener(
+    "click",
+    ()=>{
+
+        if(!audio.src) return;
+
+        if(audio.paused){
+
+            audio.play();
+
+        }else{
+
+            audio.pause();
+
+        }
+
+    }
+);
+
+audio.addEventListener(
+    "play",
+    ()=>{
+
+        playBtn.textContent = "⏸";
+
+    }
+);
+
+audio.addEventListener(
+    "pause",
+    ()=>{
+
+        playBtn.textContent = "▶";
+
+    }
+);
+
+nextBtn.addEventListener(
+    "click",
+    ()=>{
+
+        nextTrack();
+
+    }
+);
+
+prevBtn.addEventListener(
+    "click",
+    ()=>{
+
+        previousTrack();
+
+    }
+);
+
+function nextTrack(){
+
+    if(tracks.length===0) return;
+
+    if(shuffleMode){
+
+        loadTrack(
+            Math.floor(
+                Math.random() *
+                tracks.length
+            )
+        );
+
+    }else{
+
+        currentTrack++;
+
+        if(
+            currentTrack >=
+            tracks.length
+        ){
+
+            currentTrack = 0;
+
+        }
+
+        loadTrack(
+            currentTrack
+        );
+
+    }
+
+    audio.play();
+
+}
+
+function previousTrack(){
+
+    if(tracks.length===0) return;
+
+    currentTrack--;
+
+    if(currentTrack < 0){
+
+        currentTrack =
+            tracks.length - 1;
+
+    }
+
+    loadTrack(
+        currentTrack
+    );
+
+    audio.play();
+
+}
+
+shuffleBtn.addEventListener(
+    "click",
+    ()=>{
+
+        shuffleMode =
+            !shuffleMode;
+
+        shuffleBtn
+        .classList.toggle(
+            "toggleActive",
+            shuffleMode
+        );
+
+    }
+);
+
+repeatBtn.addEventListener(
+    "click",
+    ()=>{
+
+        repeatMode =
+            !repeatMode;
+
+        repeatBtn
+        .classList.toggle(
+            "toggleActive",
+            repeatMode
+        );
+
+    }
+);
+
+audio.addEventListener(
+    "loadedmetadata",
+    ()=>{
+
+        totalTimeDisplay
+        .textContent =
+            formatTime(
+                audio.duration
+            );
+
+    }
+);
+
+audio.addEventListener(
+    "timeupdate",
+    ()=>{
+
+        seekBar.value =
+
+            (
+                audio.currentTime
+                /
+                audio.duration
+            ) * 100 || 0;
+
+        currentTimeDisplay
+        .textContent =
+            formatTime(
+                audio.currentTime
+            );
+
+    }
+);
+
+seekBar.addEventListener(
+    "input",
+    ()=>{
+
+        if(audio.duration){
+
+            audio.currentTime =
+
+                (
+                    seekBar.value / 100
+                )
+                *
+                audio.duration;
+
+        }
+
+    }
+);
+
+volumeBar.addEventListener(
+    "input",
+    ()=>{
+
+        audio.volume =
+            volumeBar.value;
+
+    }
+);
+
+audio.addEventListener(
+    "ended",
+    ()=>{
+
+        if(repeatMode){
+
+            audio.currentTime = 0;
+
+            audio.play();
+
+            return;
+
+        }
+
+        nextTrack();
+
+    }
+);
+
+function formatTime(seconds){
+
+    if(
+        isNaN(seconds)
+    ){
+        return "0:00";
+    }
+
+    let mins =
+        Math.floor(
+            seconds / 60
+        );
+
+    let secs =
+        Math.floor(
+            seconds % 60
+        );
+
+    if(secs < 10){
+
+        secs =
+            "0" + secs;
+
+    }
+
+    return mins +
+           ":" +
+           secs;
+
+}
+
+document.addEventListener(
+    "keydown",
+    (e)=>{
+
+        if(
+            e.code === "Space"
+        ){
+
+            e.preventDefault();
+
+            playBtn.click();
+
+        }
+
+        if(
+            e.code === "ArrowRight"
+        ){
+
+            nextTrack();
+
+        }
+
+        if(
+            e.code === "ArrowLeft"
+        ){
+
+            previousTrack();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
