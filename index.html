@@ -24,7 +24,7 @@ body{
 }
 
 .player{
-    max-width:1400px;
+    max-width:1300px;
     margin:auto;
     background:#050505;
     border:2px solid #333;
@@ -53,9 +53,7 @@ body{
 
     color:#00ff66;
 
-    text-shadow:
-        0 0 8px #00ff66,
-        0 0 20px #00ff66;
+    text-shadow:none;
 
 }
 
@@ -66,9 +64,9 @@ body{
     grid-template-columns:
         340px 1fr;
 
-    gap:25px;
+    gap:15px;
 
-    padding:25px;
+    padding:15px;
 
 }
 
@@ -90,7 +88,7 @@ body{
 
     border:2px solid #00aa44;
 
-    border-radius:10px;
+    border-radius:15px;
 
     background:#111;
 
@@ -102,7 +100,7 @@ body{
 
     flex-direction:column;
 
-    gap:12px;
+    gap:8x;
 
 }
 
@@ -314,6 +312,8 @@ body{
     color:#99ffbb;
 
     font-weight:normal;
+
+     border-radius:15px; 
 
 }
 
@@ -685,11 +685,17 @@ function loadTrack(index){
         tracks[index].name
         .replace(".mp3","");
 
-    trackArtist.textContent =
-        "Local Music Library";
+    const folderPath =
+    tracks[index].webkitRelativePath;
 
-    trackAlbum.textContent =
-        "Album Collection";
+const folders =
+    folderPath.split("/");
+
+trackArtist.textContent =
+    folders[0];
+
+trackAlbum.textContent =
+    "Local Music Library";
 
     highlightCurrentTrack();
 
