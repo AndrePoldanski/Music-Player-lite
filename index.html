@@ -40,7 +40,7 @@ body{
     text-align:left;
 
     padding:25px;
-      
+
     padding-left:40px;
 
 }
@@ -62,7 +62,6 @@ body{
     padding-bottom:8px;
 
     width:fit-content;
-
 
 }
 
@@ -152,6 +151,8 @@ body{
 }
 
 #seekBar{
+     
+    accent-color:#c0c0c0;
 
     width:91%;
 
@@ -178,11 +179,11 @@ body{
 
     border-radius:10px;
 
-    border:2px solid #00aa44;
+    border:2px solid #99ffbb;
 
-    background:#111;
+    background:#222;
 
-    color:#00ff66;
+    color:#c0c0c0;
 
     font-size:20px;
 
@@ -194,17 +195,17 @@ body{
 
 .controlBtn:hover{
 
-    background:#00ff66;
+    background:#222;
 
-    color:#000;
+    color:#ffffff;
 
 }
 
 .toggleActive{
 
-    background:#00ff66;
+    background:#555;
 
-    color:#000;
+    color:#ffffff;
 
 }
 
@@ -223,6 +224,8 @@ body{
 
 #volumeBar{
 
+    accent-color:#c0c0c0;
+
     width:91%;
 
 }
@@ -238,7 +241,34 @@ body{
 
 }
 
-#folderInput{
+.libraryControls{
+
+    display:grid;
+
+    grid-template-columns:50% 1fr;
+
+    gap:6px;
+
+    margin-bottom:10px;
+
+}
+
+@media(max-width:700px){
+
+    .libraryControls{
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:6px;
+
+}
+
+}
+
+
+#folderInput,searchBox{
 
     width:100%;
 
@@ -256,9 +286,10 @@ body{
 
 }
 
+
 #searchBox{
 
-    width:100%;
+    width:630px;
 
     padding:10px;
 
@@ -302,9 +333,11 @@ body{
 
     cursor:pointer;
 
-    line-height:1.4;
+    display:flex;
 
-    word-break:break-word;
+    align-items:center;
+
+    min-height:42px;
 
 }
 
@@ -322,7 +355,7 @@ body{
 
     font-weight:normal;
     
-    border-radius:15px;
+    border-radius:25px;
 
 }
 
@@ -471,18 +504,22 @@ body{
 
     </div>
 
-    <div class="librarySection">
+<div class="libraryControls">
 
-        <input
-            type="file"
-            id="folderInput"
-            webkitdirectory
-            multiple>
+    <input
+        type="file"
+        id="folderInput"
+        webkitdirectory
+        multiple>
 
-        <input
-            type="text"
-            id="searchBox"
-            placeholder="Search tracks...">
+    <input
+        type="text"
+        id="searchBox"
+        placeholder="Search tracks...">
+
+
+
+</div>    
 
         <div
             id="playlist"
