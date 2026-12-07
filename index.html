@@ -53,7 +53,7 @@ body{
 
     font-weight:normal;
 
-    color:#d8d8d8;
+    color:#c0c0c0;
 
     text-shadow:none;
 
@@ -70,11 +70,11 @@ body{
     display:grid;
 
     grid-template-columns:
-        340px 1fr;
+        420px 1fr;
 
     gap:40px;
 
-    padding:15px;
+    padding:15px 15px 15px 15px;
 
 }
 
@@ -88,9 +88,9 @@ body{
 
 #albumArt{
 
-    width:320px;
+    width:355px;
 
-    height:320px;
+    height:355px;
 
     object-fit:cover;
 
@@ -118,6 +118,7 @@ body{
 
     font-size:30px;
 
+
 }
 
 #trackArtist{
@@ -132,7 +133,7 @@ body{
 
     color:#00ff66;
 
-    font-size:18px;
+    font-size:22px;
 
 }
 
@@ -171,6 +172,8 @@ body{
 }
 
 
+
+
 .controlBtn{
 
     width:60px;
@@ -193,6 +196,8 @@ body{
 
 }
 
+
+
 .controlBtn:hover{
 
     background:#222;
@@ -208,6 +213,52 @@ body{
     color:#ffffff;
 
 }
+
+#chooseFolderBtn,
+#searchBox{
+    height:42px;
+    box-sizing:border-box;
+}
+
+#folderInput{
+    display:none;
+}
+
+#chooseFolderBtn{
+    width:100%;
+    background:#111;
+    color:#c0c0c0;
+    border:1px solid #c0c0c0;
+    border-radius:6px;
+    cursor:pointer;
+    text-align:left;
+    justify-self:end;
+    padding-left:15px;
+}
+
+#searchBox{
+
+    width:180%;
+
+    padding:10px;
+
+    background:#111;
+
+    color:#c0c0c0;
+
+    border:1px solid #c0c0c0;
+
+    border-radius:6px;
+
+    margin-bottom:0;
+
+}
+
+#searchBox::placeholder{
+    color:#c0c0c0;
+    opacity:1;
+}
+
 
 .volumeSection{
 
@@ -241,30 +292,29 @@ body{
 
 }
 
+.controlsRow{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
 .libraryControls{
-
-    display:grid;
-
-    grid-template-columns:50% 1fr;
-
-    gap:6px;
-
-    margin-bottom:10px;
-
+    display:flex;
+    flex-direction:column;
+    width:190px;
+    gap:8px;
+    margin-top:10px;
 }
 
 @media(max-width:700px){
+    .controlsRow{
+        align-items:flex-start;
+    }
 
     .libraryControls{
-
-    display:grid;
-
-    grid-template-columns:1fr 1fr;
-
-    gap:6px;
-
-}
-
+        width:190px;
+    }
 }
 
 
@@ -274,7 +324,7 @@ body{
 
     padding:10px;
 
-    background:#111;
+    background:#000;
 
     color:#00ff66;
 
@@ -287,27 +337,10 @@ body{
 }
 
 
-#searchBox{
-
-    width:100%;
-
-    padding:10px;
-
-    background:#111;
-
-    color:#00ff66;
-
-    border:1px solid #00aa44;
-
-    border-radius:6px;
-
-    margin-bottom:10px;
-
-}
 
 .playlist{
 
-    height:32vh;
+    height:36vh;
 
     overflow-y:auto;
 
@@ -416,7 +449,8 @@ body{
     <div class="header">
 
         <div class="title">
-            Music Player Lite
+           Music Player Lite
+
         </div>
 
     </div>
@@ -424,12 +458,14 @@ body{
     <div class="topSection">
 
         <div class="artPanel">
-              
+          
 
             <img
                 id="albumArt"
-                  display:none;
-                  
+
+}
+                                 
+
                 src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Crect width='100%25' height='100%25' fill='%23111111'/%3E%3Ctext x='50%25' y='50%25' fill='%2300ff66' text-anchor='middle' dominant-baseline='middle'%3EALBUM%3C/text%3E%3C/svg%3E"
                 alt="Album Artwork">
 
@@ -468,22 +504,45 @@ body{
                 max="100"
                 value="0">
 
-            <div class="controls">
+            <div class="controlsRow">
 
-                <button id="prevBtn"
-                        class="controlBtn">⏮</button>
+                <div class="controls">
 
-                <button id="playBtn"
-                        class="controlBtn">▶</button>
+                    <button id="prevBtn"
+                            class="controlBtn">⏮</button>
 
-                <button id="nextBtn"
-                        class="controlBtn">⏭</button>
+                    <button id="playBtn"
+                            class="controlBtn">▶</button>
 
-                <button id="shuffleBtn"
-                        class="controlBtn">🔀</button>
+                    <button id="nextBtn"
+                            class="controlBtn">⏭</button>
 
-                <button id="repeatBtn"
-                        class="controlBtn">🔁</button>
+                    <button id="shuffleBtn"
+                            class="controlBtn">🔀</button>
+
+                    <button id="repeatBtn"
+                            class="controlBtn">🔁</button>
+
+                </div>
+
+                <div class="libraryControls">
+
+                    <input
+                        type="file"
+                        id="folderInput"
+                        webkitdirectory
+                        multiple>
+
+                    <button id="chooseFolderBtn">
+                        Choose Files
+                    </button>
+
+                    <input
+                        type="text"
+                        id="searchBox"
+                        placeholder="Search tracks...">
+
+                </div>
 
             </div>
 
@@ -501,33 +560,21 @@ body{
                     step="0.1"
                     value="1">
 
-            </div>
+           
 
         </div>
 
     </div>
 
-<div class="libraryControls">
 
-    <input
-        type="file"
-        id="folderInput"
-        webkitdirectory
-        multiple>
+</div>
 
-    <input
-        type="text"
-        id="searchBox"
-        placeholder="Search tracks...">
+<div
+    id="playlist"
+    class="playlist">
+</div>
 
-
-
-</div>    
-
-        <div
-            id="playlist"
-            class="playlist">
-        </div>
+</div>
 
     </div>
 
@@ -563,6 +610,18 @@ const shuffleBtn =
 
 const repeatBtn =
     document.getElementById("repeatBtn");
+
+const chooseFolderBtn =
+    document.getElementById(
+        "chooseFolderBtn"
+    );
+
+chooseFolderBtn.addEventListener(
+    "click",
+    ()=>{
+        folderInput.click();
+    }
+);
 
 const seekBar =
     document.getElementById("seekBar");
@@ -637,11 +696,11 @@ folderInput.addEventListener(
 
         }
 
-        tracks.sort((a,b)=>
-            a.name.localeCompare(
-                b.name
-            )
-        );
+       tracks.sort((a,b)=>
+    a.webkitRelativePath.localeCompare(
+        b.webkitRelativePath
+    )
+);
 
         buildPlaylist();
 
