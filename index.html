@@ -75,7 +75,7 @@ body{
     gap:40px;
 
     padding:15px 15px 0px 15px;
-
+    margin-bottom:20px;
 }
 
 .artPanel{
@@ -88,9 +88,9 @@ body{
 
 #albumArt{
 
-    width:355px;
+    width:365px;
 
-    height:355px;
+    height:365px;
 
     object-fit:cover;
 
@@ -477,6 +477,10 @@ body{
                 Local Music Library
             </div>
 
+            <div id="trackAlbum">
+                Ready
+            </div>
+
             <div class="timeRow">
 
                 <span id="currentTime">
@@ -632,6 +636,9 @@ const trackTitle =
 
 const trackArtist =
     document.getElementById("trackArtist");
+
+const trackAlbum =
+    document.getElementById("trackAlbum");
 
 const albumArt =
     document.getElementById("albumArt");
